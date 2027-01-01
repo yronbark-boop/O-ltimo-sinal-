@@ -7,7 +7,8 @@ Em 2029, um ano após o desaparecimento de Helena, Erick chega à isolada Vale d
 
 ## O que existe nesta base
 - Projeto-base para Godot 4.
-- Cena 3D inicial de Vale das Cinzas, montada com geometrias provisórias.
+- Interior inicial do apartamento de Erick, com sala, cozinha compacta, quarto, banheiro e escrivaninha, montado com geometrias provisórias e colisões.
+- Iluminação interna separada para a sala e o banheiro.
 - Personagem provisório com movimentação.
 - Câmera em terceira pessoa sobre o ombro.
 - Lanterna alternável.
