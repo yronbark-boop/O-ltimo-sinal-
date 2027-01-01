@@ -19,6 +19,7 @@ Em 2029, um ano após o desaparecimento de Helena, Erick chega à isolada Vale d
 - Arrastar o lado direito da tela: controlar a câmera.
 - Canto inferior direito: correr.
 - Botão LUZ no alto à direita: ligar/desligar lanterna.
+- Controle Bluetooth compatível com Android: analógico esquerdo movimenta, analógico direito controla a câmera, LB corre e Y alterna a lanterna.
 
 ### Teclado
 - W/A/S/D ou setas: movimentar.
@@ -31,4 +32,4 @@ Em 2029, um ano após o desaparecimento de Helena, Erick chega à isolada Vale d
 Abra a pasta do projeto no Godot 4 e importe o arquivo `project.godot`.
 
 ## Limitações
-Esta ainda é uma base técnica, não o jogo completo. O personagem e os edifícios usam formas provisórias. Ainda faltam modelos e animações finais, áudio e vozes, inimigos, combate, história implementada, menus, otimização e exportação APK. Os controles de toque precisam ser testados no dispositivo.
+Esta ainda é uma base técnica, não o jogo completo. O personagem e os edifícios usam formas provisórias. Ainda faltam modelos e animações finais, áudio e vozes, inimigos, combate, história implementada, menus, otimização e exportação APK. Os controles de toque e o suporte a controle Bluetooth precisam ser testados no dispositivo com controles físicos diferentes.
