@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_SCRIPT = preload("res://scripts/player.gd")
+const MOBILE_HUD_SCRIPT = preload("res://scripts/mobile_hud.gd")
 
 func _ready() -> void:
 	_build_environment()
@@ -10,6 +11,11 @@ func _ready() -> void:
 	player.set_script(PLAYER_SCRIPT)
 	add_child(player)
 	player.position = Vector3(0, 0.1, 7)
+	var hud := Control.new()
+	hud.name = "MobileHUD"
+	hud.set_script(MOBILE_HUD_SCRIPT)
+	hud.add_to_group("mobile_hud")
+	add_child(hud)
 	_add_label_hint()
 
 func _build_environment() -> void:
