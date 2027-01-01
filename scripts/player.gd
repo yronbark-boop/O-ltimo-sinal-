@@ -92,34 +92,126 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _make_body() -> void:
+	# Colisao humana e modelo visual simples do Erick visto em terceira pessoa.
 	var collision := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.38
-	capsule.height = 1.8
+	capsule.radius = 0.34
+	capsule.height = 1.78
 	collision.shape = capsule
-	collision.position.y = 0.9
+	collision.position.y = 0.89
 	add_child(collision)
 
-	var visual := MeshInstance3D.new()
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.38
-	mesh.height = 1.8
-	visual.mesh = mesh
-	visual.position.y = 0.9
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.055, 0.065, 0.075)
-	material.roughness = 0.88
-	visual.material_override = material
-	add_child(visual)
+	var jacket := StandardMaterial3D.new()
+	jacket.albedo_color = Color(0.105, 0.13, 0.15)
+	jacket.roughness = 0.92
+	var pants := StandardMaterial3D.new()
+	pants.albedo_color = Color(0.075, 0.09, 0.12)
+	pants.roughness = 0.95
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.43, 0.30, 0.23)
+	skin.roughness = 0.9
+	var hair_mat := StandardMaterial3D.new()
+	hair_mat.albedo_color = Color(0.025, 0.022, 0.02)
+	hair_mat.roughness = 1.0
+	var shoes := StandardMaterial3D.new()
+	shoes.albedo_color = Color(0.025, 0.028, 0.03)
+	shoes.roughness = 0.95
+
+	# Tronco e quadril.
+	var torso := MeshInstance3D.new()
+	var torso_mesh := CapsuleMesh.new()
+	torso_mesh.radius = 0.29
+	torso_mesh.height = 0.88
+	torso.mesh = torso_mesh
+	torso.position = Vector3(0, 1.12, 0)
+	torso.material_override = jacket
+	add_child(torso)
+
+	var hips := MeshInstance3D.new()
+	var hips_mesh := BoxMesh.new()
+	hips_mesh.size = Vector3(0.48, 0.28, 0.30)
+	hips.mesh = hips_mesh
+	hips.position = Vector3(0, 0.66, 0)
+	hips.material_override = pants
+	add_child(hips)
+
+	# Cabeca, pescoco e cabelo.
+	var neck := MeshInstance3D.new()
+	var neck_mesh := CylinderMesh.new()
+	neck_mesh.top_radius = 0.095
+	neck_mesh.bottom_radius = 0.11
+	neck_mesh.height = 0.16
+	neck.mesh = neck_mesh
+	neck.position.y = 1.62
+	neck.material_override = skin
+	add_child(neck)
+
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.19
+	head_mesh.height = 0.40
+	head.mesh = head_mesh
+	head.position = Vector3(0, 1.82, 0)
+	head.material_override = skin
+	add_child(head)
+
+	var hair := MeshInstance3D.new()
+	var hair_mesh := SphereMesh.new()
+	hair_mesh.radius = 0.20
+	hair_mesh.height = 0.22
+	hair.mesh = hair_mesh
+	hair.position = Vector3(0, 1.96, 0.015)
+	hair.material_override = hair_mat
+	add_child(hair)
+
+	# Bracos e maos.
+	for side in [-1.0, 1.0]:
+		var arm := MeshInstance3D.new()
+		var arm_mesh := CapsuleMesh.new()
+		arm_mesh.radius = 0.095
+		arm_mesh.height = 0.72
+		arm.mesh = arm_mesh
+		arm.position = Vector3(side * 0.36, 1.08, 0)
+		arm.rotation.z = side * -0.10
+		arm.material_override = jacket
+		add_child(arm)
+
+		var hand := MeshInstance3D.new()
+		var hand_mesh := SphereMesh.new()
+		hand_mesh.radius = 0.085
+		hand_mesh.height = 0.16
+		hand.mesh = hand_mesh
+		hand.position = Vector3(side * 0.39, 0.68, -0.015)
+		hand.material_override = skin
+		add_child(hand)
+
+	# Pernas e calcados, separados para a silhueta nao parecer uma capsula.
+	for side in [-1.0, 1.0]:
+		var leg := MeshInstance3D.new()
+		var leg_mesh := CapsuleMesh.new()
+		leg_mesh.radius = 0.13
+		leg_mesh.height = 0.78
+		leg.mesh = leg_mesh
+		leg.position = Vector3(side * 0.15, 0.34, 0)
+		leg.material_override = pants
+		add_child(leg)
+
+		var shoe := MeshInstance3D.new()
+		var shoe_mesh := BoxMesh.new()
+		shoe_mesh.size = Vector3(0.22, 0.12, 0.34)
+		shoe.mesh = shoe_mesh
+		shoe.position = Vector3(side * 0.15, 0.08, -0.045)
+		shoe.material_override = shoes
+		add_child(shoe)
 
 func _make_camera() -> void:
 	camera_pivot = Node3D.new()
 	camera_pivot.position = Vector3(0, 1.55, 0)
 	add_child(camera_pivot)
 	camera = Camera3D.new()
-	camera.position = Vector3(0.65, 0.25, 1.8)
+	camera.position = Vector3(0.0, 0.22, 2.65)
 	camera.current = true
-	camera.fov = 72.0
+	camera.fov = 68.0
 	camera_pivot.add_child(camera)
 	camera.look_at(camera_pivot.global_position + Vector3(0, 0, -5), Vector3.UP)
 
