@@ -2,6 +2,7 @@ extends Node3D
 
 const PLAYER_SCRIPT = preload("res://scripts/player.gd")
 const MOBILE_HUD_SCRIPT = preload("res://scripts/mobile_hud.gd")
+const INTRO_SCRIPT = preload("res://scripts/intro_cutscene.gd")
 
 func _ready() -> void:
 	_build_environment()
@@ -11,12 +12,19 @@ func _ready() -> void:
 	player.set_script(PLAYER_SCRIPT)
 	add_child(player)
 	player.position = Vector3(0, 0.1, 7)
+	player.process_mode = Node.PROCESS_MODE_DISABLED
 	var hud := Control.new()
 	hud.name = "MobileHUD"
 	hud.set_script(MOBILE_HUD_SCRIPT)
 	hud.add_to_group("mobile_hud")
+	hud.visible = false
 	add_child(hud)
 	_add_label_hint()
+	var intro := CanvasLayer.new()
+	intro.name = "AberturaSonho"
+	intro.set_script(INTRO_SCRIPT)
+	intro.finished.connect(_finish_intro.bind(player, hud))
+	add_child(intro)
 
 func _build_environment() -> void:
 	var world := WorldEnvironment.new()
@@ -95,3 +103,7 @@ func _add_label_hint() -> void:
 	label.font_size = 42
 	label.modulate = Color(0.72, 0.76, 0.78)
 	add_child(label)
+
+func _finish_intro(player: Node3D, hud: Control) -> void:
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	hud.visible = true
