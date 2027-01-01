@@ -86,7 +86,7 @@ func _build_bathroom() -> void:
 	_furniture("PiaBanheiro", Vector3(2.2, 0.85, -3.9), Vector3(0.75, 0.18, 0.55), Color(0.68, 0.67, 0.62))
 	_furniture("GabinetePia", Vector3(2.2, 0.42, -3.9), Vector3(0.7, 0.75, 0.5), Color(0.18, 0.15, 0.12))
 	_furniture("VasoSanitario", Vector3(2.4, 0.32, -1.8), Vector3(0.55, 0.62, 0.8), Color(0.72, 0.72, 0.68))
-	_furniture("Espelho", Vector3(2.2, 1.75, -4.02), Vector3(0.72, 0.85, 0.06), Color(0.32, 0.42, 0.45), false)
+	_box("Espelho", Vector3(2.2, 1.75, -4.02), Vector3(0.72, 0.85, 0.06), Color(0.32, 0.42, 0.45), false)
 
 func _build_lighting() -> void:
 	var ceiling := OmniLight3D.new()
