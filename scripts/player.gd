@@ -9,12 +9,17 @@ var camera_pivot: Node3D
 var camera: Camera3D
 var flashlight: SpotLight3D
 var camera_pitch := -0.12
+var mobile_hud: Control
 
 func _ready() -> void:
 	_make_body()
 	_make_camera()
 	_make_flashlight()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var huds := get_tree().get_nodes_in_group("mobile_hud")
+	if not huds.is_empty():
+		mobile_hud = huds[0]
+	if not OS.has_feature("mobile"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
@@ -22,11 +27,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		camera_pitch = clamp(camera_pitch - event.relative.y * mouse_sensitivity, -0.85, 0.45)
-		camera_pivot.rotation.x = camera_pitch
+		_rotate_camera(event.relative)
+	if event is InputEventScreenDrag and event.position.x > get_viewport().get_visible_rect().size.x * 0.48:
+		_rotate_camera(event.relative)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
-		flashlight.visible = not flashlight.visible
+		_toggle_flashlight()
+
+func _rotate_camera(relative: Vector2) -> void:
+	rotate_y(-relative.x * mouse_sensitivity)
+	camera_pitch = clamp(camera_pitch - relative.y * mouse_sensitivity, -0.85, 0.45)
+	camera_pivot.rotation.x = camera_pitch
+
+func _toggle_flashlight() -> void:
+	flashlight.visible = not flashlight.visible
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -45,10 +58,16 @@ func _physics_process(delta: float) -> void:
 		input_dir.y -= 1.0
 	if Input.is_key_pressed(KEY_S):
 		input_dir.y += 1.0
-	input_dir = input_dir.normalized()
+	var sprinting := Input.is_key_pressed(KEY_SHIFT)
+	if mobile_hud != null:
+		input_dir += mobile_hud.get_move_vector()
+		sprinting = sprinting or mobile_hud.is_sprinting()
+		if mobile_hud.consume_flashlight_toggle():
+			_toggle_flashlight()
+	input_dir = input_dir.limit_length(1.0)
 
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var speed := sprint_speed if Input.is_key_pressed(KEY_SHIFT) else walk_speed
+	var speed := sprint_speed if sprinting else walk_speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	move_and_slide()
