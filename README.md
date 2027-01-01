@@ -5,14 +5,22 @@ Protótipo inicial de um jogo original de terror e sobrevivência em terceira pe
 ## Premissa
 Em 2029, um ano após o desaparecimento de Helena, Erick chega à isolada Vale das Cinzas depois de ouvir o nome da cidade em um sonho. Lá, encontra vestígios do Projeto Eco e dos Ecos: pessoas alteradas por um fenômeno ligado a um sinal sonoro.
 
-## O que existe nesta primeira versão
+## O que existe nesta base
 - Projeto-base para Godot 4.
-- Cena 3D inicial de Vale das Cinzas, montada com geometrias simples.
+- Cena 3D inicial de Vale das Cinzas, montada com geometrias provisórias.
 - Personagem provisório com movimentação.
 - Câmera em terceira pessoa sobre o ombro.
 - Lanterna alternável.
+- Interface experimental de toque: direcional, corrida e lanterna.
 
-## Controles atuais (teclado)
+## Controles
+### Android
+- Direcional virtual no canto inferior esquerdo: movimentar.
+- Arrastar o lado direito da tela: controlar a câmera.
+- Canto inferior direito: correr.
+- Botão LUZ no alto à direita: ligar/desligar lanterna.
+
+### Teclado
 - W/A/S/D ou setas: movimentar.
 - Shift: correr.
 - Mouse: controlar a câmera.
@@ -23,4 +31,4 @@ Em 2029, um ano após o desaparecimento de Helena, Erick chega à isolada Vale d
 Abra a pasta do projeto no Godot 4 e importe o arquivo `project.godot`.
 
 ## Limitações
-Esta é uma base técnica inicial, não o jogo completo. Ainda faltam modelos e animações finais, controles de toque para Android, áudio/vozes, inimigos, combate, história implementada, menus, otimização e exportação APK.
+Esta ainda é uma base técnica, não o jogo completo. O personagem e os edifícios usam formas provisórias. Ainda faltam modelos e animações finais, áudio e vozes, inimigos, combate, história implementada, menus, otimização e exportação APK. Os controles de toque precisam ser testados no dispositivo.
