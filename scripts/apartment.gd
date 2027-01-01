@@ -51,16 +51,32 @@ func _build_shell() -> void:
 	_wall("ParedeLeste", Vector3(5.9, 1.45, 0), Vector3(0.2, 2.9, 10))
 	_wall("ParedeSulEsquerda", Vector3(-3.5, 1.45, 4.9), Vector3(4.8, 2.9, 0.2))
 	_wall("ParedeSulDireita", Vector3(4.2, 1.45, 4.9), Vector3(3.4, 2.9, 0.2))
+	_build_entry_door()
 	# Divisoria do quarto e do banheiro, com passagem central.
 	_wall("DivisoriaQuartoA", Vector3(-3.7, 1.35, -1.7), Vector3(0.2, 2.7, 6.2))
 	_wall("DivisoriaQuartoB", Vector3(-3.7, 1.35, 4.15), Vector3(0.2, 2.7, 1.5))
 	_wall("ParedeBanheiroFundo", Vector3(3.7, 1.35, -3.0), Vector3(4.3, 2.7, 0.2))
 	_wall("ParedeBanheiroLado", Vector3(1.6, 1.35, -1.8), Vector3(0.2, 2.7, 2.2))
 
+
+func _build_entry_door() -> void:
+	# Porta principal posicionada no vao da parede sul.
+	var wood := _mat(Color(0.19, 0.105, 0.055))
+	_box("BatentePortaEsquerdo", Vector3(0.05, 1.15, 4.78), Vector3(0.14, 2.3, 0.22), Color(0.10, 0.065, 0.04))
+	_box("BatentePortaDireito", Vector3(1.55, 1.15, 4.78), Vector3(0.14, 2.3, 0.22), Color(0.10, 0.065, 0.04))
+	_box("BatentePortaSuperior", Vector3(0.80, 2.30, 4.78), Vector3(1.64, 0.16, 0.22), Color(0.10, 0.065, 0.04))
+	_box("PortaEntrada", Vector3(0.80, 1.10, 4.82), Vector3(1.36, 2.20, 0.10), Color(0.22, 0.12, 0.065))
+	_box("FrisoPortaVerticalA", Vector3(0.48, 1.10, 4.755), Vector3(0.035, 1.88, 0.025), Color(0.12, 0.065, 0.035), false)
+	_box("FrisoPortaVerticalB", Vector3(1.12, 1.10, 4.755), Vector3(0.035, 1.88, 0.025), Color(0.12, 0.065, 0.035), false)
+	_box("MacanetaPorta", Vector3(1.32, 1.05, 4.68), Vector3(0.07, 0.07, 0.10), Color(0.55, 0.42, 0.18), false)
+
 func _build_living_room() -> void:
 	# Sala e cozinha compacta no centro/direita.
-	_furniture("SofaBase", Vector3(-0.4, 0.38, 1.15), Vector3(3.0, 0.55, 1.0), Color(0.12, 0.13, 0.14))
-	_furniture("SofaEncosto", Vector3(-0.4, 0.95, 0.72), Vector3(3.0, 0.75, 0.22), Color(0.09, 0.10, 0.11))
+	# Sofa reposicionado para ficar de frente para a TV, que esta na parede leste.
+	_furniture("SofaBase", Vector3(-0.35, 0.38, 1.05), Vector3(1.0, 0.55, 3.0), Color(0.12, 0.13, 0.14))
+	_furniture("SofaEncosto", Vector3(-0.82, 0.95, 1.05), Vector3(0.22, 0.75, 3.0), Color(0.09, 0.10, 0.11))
+	_furniture("SofaBracoA", Vector3(-0.35, 0.72, -0.43), Vector3(1.0, 0.48, 0.22), Color(0.10, 0.11, 0.12))
+	_furniture("SofaBracoB", Vector3(-0.35, 0.72, 2.53), Vector3(1.0, 0.48, 0.22), Color(0.10, 0.11, 0.12))
 	_furniture("MesaCentro", Vector3(-0.3, 0.42, -0.55), Vector3(1.5, 0.12, 0.8), Color(0.20, 0.13, 0.08))
 	_furniture("RackTV", Vector3(3.8, 0.35, 1.1), Vector3(0.45, 0.7, 2.2), Color(0.12, 0.10, 0.08))
 	_furniture("Televisao", Vector3(3.52, 1.35, 1.1), Vector3(0.12, 1.15, 1.85), Color(0.012, 0.016, 0.02))
@@ -121,10 +137,10 @@ func _build_visual_details() -> void:
 
 	# Sala: tapete, almofadas e pes do sofa/mesa.
 	_box("TapeteSala", Vector3(-0.35, 0.018, 0.05), Vector3(3.5, 0.025, 2.25), Color(0.16, 0.15, 0.13), false)
-	_box("AlmofadaSofaA", Vector3(-1.25, 0.73, 0.82), Vector3(0.72, 0.20, 0.62), Color(0.20, 0.19, 0.17), false)
-	_box("AlmofadaSofaB", Vector3(0.35, 0.73, 0.82), Vector3(0.72, 0.20, 0.62), Color(0.17, 0.18, 0.19), false)
-	for x in [-1.65, 0.85]:
-		for z in [0.82, 1.48]:
+	_box("AlmofadaSofaA", Vector3(-0.35, 0.73, 0.15), Vector3(0.62, 0.20, 0.72), Color(0.20, 0.19, 0.17), false)
+	_box("AlmofadaSofaB", Vector3(-0.35, 0.73, 1.95), Vector3(0.62, 0.20, 0.72), Color(0.17, 0.18, 0.19), false)
+	for x in [-0.72, 0.02]:
+		for z in [-0.25, 2.35]:
 			_box("PeSofa", Vector3(x, 0.16, z), Vector3(0.12, 0.32, 0.12), Color(0.055, 0.045, 0.035), false)
 	for x in [-0.9, 0.3]:
 		for z in [-0.82, -0.28]:
