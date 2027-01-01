@@ -10,6 +10,7 @@ var camera: Camera3D
 var flashlight: SpotLight3D
 var camera_pitch := -0.12
 var mobile_hud: Control
+var controller_flashlight_was_pressed := false
 
 func _ready() -> void:
 	_make_body()
@@ -63,6 +64,20 @@ func _physics_process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S):
 		input_dir.y += 1.0
 	var sprinting := Input.is_key_pressed(KEY_SHIFT)
+	var joypads := Input.get_connected_joypads()
+	if not joypads.is_empty():
+		var joy := joypads[0]
+		var left_stick := Vector2(Input.get_joy_axis(joy, JOY_AXIS_LEFT_X), Input.get_joy_axis(joy, JOY_AXIS_LEFT_Y))
+		if left_stick.length() > 0.16:
+			input_dir += left_stick.limit_length(1.0)
+		var right_stick := Vector2(Input.get_joy_axis(joy, JOY_AXIS_RIGHT_X), Input.get_joy_axis(joy, JOY_AXIS_RIGHT_Y))
+		if right_stick.length() > 0.16:
+			_rotate_camera(right_stick * 18.0)
+		sprinting = sprinting or Input.is_joy_button_pressed(joy, JOY_BUTTON_LEFT_SHOULDER)
+		var light_pressed := Input.is_joy_button_pressed(joy, JOY_BUTTON_Y)
+		if light_pressed and not controller_flashlight_was_pressed:
+			_toggle_flashlight()
+		controller_flashlight_was_pressed = light_pressed
 	if mobile_hud != null:
 		input_dir += mobile_hud.get_move_vector()
 		sprinting = sprinting or mobile_hud.is_sprinting()
