@@ -117,7 +117,7 @@ func _make_camera() -> void:
 	camera_pivot.position = Vector3(0, 1.55, 0)
 	add_child(camera_pivot)
 	camera = Camera3D.new()
-	camera.position = Vector3(0.65, 0.25, 3.7)
+	camera.position = Vector3(0.65, 0.25, 1.8)
 	camera.current = true
 	camera.fov = 72.0
 	camera_pivot.add_child(camera)
