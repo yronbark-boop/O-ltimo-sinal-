@@ -6,7 +6,10 @@ const INTRO_SCRIPT = preload("res://scripts/intro_cutscene.gd")
 
 func _ready() -> void:
 	_build_environment()
-	_build_town()
+	var apartment := Node3D.new()
+	apartment.name = "ApartamentoErick"
+	apartment.set_script(load("res://scripts/apartment.gd"))
+	add_child(apartment)
 	var player := CharacterBody3D.new()
 	player.name = "Erick"
 	player.set_script(PLAYER_SCRIPT)
