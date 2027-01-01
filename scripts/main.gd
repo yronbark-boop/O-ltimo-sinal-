@@ -14,7 +14,7 @@ func _ready() -> void:
 	player.name = "Erick"
 	player.set_script(PLAYER_SCRIPT)
 	add_child(player)
-	player.position = Vector3(0, 0.1, 3.6)
+	player.position = Vector3(2.2, 0.1, 2.2)
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	var hud := Control.new()
 	hud.name = "MobileHUD"
