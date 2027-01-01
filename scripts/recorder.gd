@@ -21,7 +21,7 @@ func _ready() -> void:
 	add_child(message_label)
 
 func _process(_delta: float) -> void:
-	if player_near and Input.is_key_just_pressed(KEY_E):
+	if player_near and Input.is_key_pressed(KEY_E):
 		interact()
 
 func interact() -> void:
