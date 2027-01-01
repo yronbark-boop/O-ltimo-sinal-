@@ -105,5 +105,8 @@ func _add_label_hint() -> void:
 	add_child(label)
 
 func _finish_intro(player: Node3D, hud: Control) -> void:
+	var player_camera = player.get("camera")
+	if player_camera is Camera3D:
+		player_camera.current = true
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	hud.visible = true
