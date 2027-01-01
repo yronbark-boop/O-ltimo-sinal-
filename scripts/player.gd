@@ -42,6 +42,10 @@ func _toggle_flashlight() -> void:
 	flashlight.visible = not flashlight.visible
 
 func _physics_process(delta: float) -> void:
+	if mobile_hud == null:
+		var huds := get_tree().get_nodes_in_group("mobile_hud")
+		if not huds.is_empty():
+			mobile_hud = huds[0]
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	else:
